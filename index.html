@@ -636,9 +636,152 @@
 
     .results {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 14px;
       margin-top: 18px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(245, 250, 248, 0.12);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(18px);
+    }
+
+    .search-results-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 4px 2px 2px;
+    }
+
+    .search-results-head h2 {
+      font-size: clamp(1.1rem, 2.6vw, 1.45rem);
+    }
+
+    .search-results-head p {
+      margin-top: 3px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.95rem;
+    }
+
+    .searched-score {
+      flex: 0 0 auto;
+      min-width: 70px;
+      min-height: 54px;
+      display: grid;
+      place-items: center;
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      color: #07110d;
+      background: linear-gradient(135deg, var(--green), #e7fff3);
+      font-size: 1.45rem;
+      font-weight: 950;
+      box-shadow: 0 14px 34px rgba(31, 202, 131, 0.22);
+    }
+
+    .search-toggle-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .search-toggle {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+      text-align: left;
+      font-weight: 900;
+      transition: transform 160ms ease, filter 160ms ease, background 180ms ease, border-color 180ms ease;
+    }
+
+    .search-toggle:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .search-toggle:focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    .search-toggle-label {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .search-toggle-label strong {
+      font-size: clamp(1rem, 2.8vw, 1.14rem);
+      line-height: 1.15;
+    }
+
+    .search-toggle-label span {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 780;
+    }
+
+    .search-toggle-count {
+      flex: 0 0 auto;
+      min-width: 72px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+
+    .search-toggle.is-active {
+      color: #07110d;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--green), #e7fff3);
+    }
+
+    .search-toggle.master.is-active {
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--red), #ffb7bb);
+    }
+
+    .search-toggle.is-active .search-toggle-label span {
+      color: rgba(7, 17, 13, 0.72);
+    }
+
+    .search-toggle.master.is-active .search-toggle-label span {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .search-toggle.is-active .search-toggle-count {
+      color: var(--ink-dark);
+      background: rgba(255, 255, 255, 0.64);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .search-result-panel {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: max-height 280ms ease, opacity 200ms ease, transform 220ms ease;
+    }
+
+    .search-result-panel.is-visible {
+      max-height: 760px;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
     }
 
     .result-card {
@@ -888,6 +1031,31 @@
         width: 100%;
       }
 
+      .search-results-head {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .searched-score {
+        width: 100%;
+      }
+
+      .search-toggle-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .search-toggle {
+        min-height: 74px;
+      }
+
+      .search-result-panel.is-visible {
+        max-height: 72vh;
+      }
+
+      .route-list {
+        max-height: 54vh;
+      }
+
       .overview-head,
       .card-head {
         align-items: flex-start;
@@ -965,8 +1133,33 @@
 
     <section class="overview" id="overview" aria-live="polite"></section>
 
-    <section class="results" aria-live="polite">
-      <article class="result-card double">
+    <section class="results search-results" aria-live="polite">
+      <header class="search-results-head">
+        <div>
+          <h2>Suchergebnis</h2>
+          <p>Wähle gezielt aus, welche Checkout-Wege du sehen möchtest.</p>
+        </div>
+        <div class="searched-score" id="searchedScore">110</div>
+      </header>
+
+      <div class="search-toggle-actions" aria-label="Suchergebnis umschalten">
+        <button class="search-toggle double" id="toggleDoubleResults" type="button" aria-expanded="false" aria-controls="doubleResultCard">
+          <span class="search-toggle-label">
+            <strong>Double Out anzeigen</strong>
+            <span id="doubleToggleHint">0 Wege</span>
+          </span>
+          <span class="search-toggle-count" id="doubleToggleCount">0</span>
+        </button>
+        <button class="search-toggle master" id="toggleMasterResults" type="button" aria-expanded="false" aria-controls="masterResultCard">
+          <span class="search-toggle-label">
+            <strong>Master Out anzeigen</strong>
+            <span id="masterToggleHint">0 Wege</span>
+          </span>
+          <span class="search-toggle-count" id="masterToggleCount">0</span>
+        </button>
+      </div>
+
+      <article class="result-card double search-result-panel" id="doubleResultCard">
         <header class="card-head">
           <div class="card-title">
             <span class="card-icon" aria-hidden="true"></span>
@@ -980,7 +1173,7 @@
         <div class="route-list" id="doubleRoutes"></div>
       </article>
 
-      <article class="result-card master">
+      <article class="result-card master search-result-panel" id="masterResultCard">
         <header class="card-head">
           <div class="card-title">
             <span class="card-icon" aria-hidden="true"></span>
@@ -1016,10 +1209,22 @@
     const masterRoutes = document.querySelector("#masterRoutes");
     const doubleCount = document.querySelector("#doubleCount");
     const masterCount = document.querySelector("#masterCount");
+    const searchedScore = document.querySelector("#searchedScore");
+    const doubleResultCard = document.querySelector("#doubleResultCard");
+    const masterResultCard = document.querySelector("#masterResultCard");
+    const toggleDoubleResults = document.querySelector("#toggleDoubleResults");
+    const toggleMasterResults = document.querySelector("#toggleMasterResults");
+    const doubleToggleHint = document.querySelector("#doubleToggleHint");
+    const masterToggleHint = document.querySelector("#masterToggleHint");
+    const doubleToggleCount = document.querySelector("#doubleToggleCount");
+    const masterToggleCount = document.querySelector("#masterToggleCount");
     const overview = document.querySelector("#overview");
     const showDoubleOverview = document.querySelector("#showDoubleOverview");
     const showMasterOverview = document.querySelector("#showMasterOverview");
     const hideOverview = document.querySelector("#hideOverview");
+    const searchResultState = {
+      active: null
+    };
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -1035,6 +1240,8 @@
     showDoubleOverview.addEventListener("click", () => renderOverview("double"));
     showMasterOverview.addEventListener("click", () => renderOverview("master"));
     hideOverview.addEventListener("click", hideOverviewSection);
+    toggleDoubleResults.addEventListener("click", () => toggleSearchResult("double"));
+    toggleMasterResults.addEventListener("click", () => toggleSearchResult("master"));
 
     updateResults();
 
@@ -1086,6 +1293,9 @@
         renderRoutes(masterRoutes, [], "Master Out");
         updateCount(doubleCount, 0);
         updateCount(masterCount, 0);
+        updateSearchButtons(0, 0);
+        searchedScore.textContent = "-";
+        setSearchResultVisibility(null);
         return;
       }
 
@@ -1098,6 +1308,37 @@
       renderRoutes(masterRoutes, masterOut, "Master Out");
       updateCount(doubleCount, doubleOut.length);
       updateCount(masterCount, masterOut.length);
+      updateSearchButtons(doubleOut.length, masterOut.length);
+      searchedScore.textContent = score;
+      setSearchResultVisibility(null);
+    }
+
+    function updateSearchButtons(doubleRouteCount, masterRouteCount) {
+      doubleToggleHint.textContent = formatRouteCount(doubleRouteCount);
+      masterToggleHint.textContent = formatRouteCount(masterRouteCount);
+      doubleToggleCount.textContent = doubleRouteCount;
+      masterToggleCount.textContent = masterRouteCount;
+    }
+
+    function formatRouteCount(count) {
+      return `${count} ${count === 1 ? "Weg" : "Wege"}`;
+    }
+
+    function toggleSearchResult(mode) {
+      setSearchResultVisibility(searchResultState.active === mode ? null : mode);
+    }
+
+    function setSearchResultVisibility(mode) {
+      searchResultState.active = mode;
+      const showDouble = mode === "double";
+      const showMaster = mode === "master";
+
+      doubleResultCard.classList.toggle("is-visible", showDouble);
+      masterResultCard.classList.toggle("is-visible", showMaster);
+      toggleDoubleResults.classList.toggle("is-active", showDouble);
+      toggleMasterResults.classList.toggle("is-active", showMaster);
+      toggleDoubleResults.setAttribute("aria-expanded", String(showDouble));
+      toggleMasterResults.setAttribute("aria-expanded", String(showMaster));
     }
 
     function renderOverview(mode) {
