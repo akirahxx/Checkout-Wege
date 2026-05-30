@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Darts Checkout-Wege</title>
+  <style>
+    :root {
+      /*
+        HINTERGRUNDBILD AUSTAUSCHEN:
+        Lege dein Bild neben diese index.html und ändere hier den Dateinamen.
+        Beispiel: --page-bg-image: url("mein-dartboard.jpg");
+      */
+      --page-bg-image: url("darts-background.jpeg");
+
+      --bg: #10181c;
+      --bg-soft: #1b2a2e;
+      --panel: rgba(245, 250, 248, 0.12);
+      --panel-strong: rgba(245, 250, 248, 0.18);
+      --panel-light: rgba(247, 250, 248, 0.92);
+      --ink: #f8fbfa;
+      --ink-dark: #10181c;
+      --muted: #c7d6d3;
+      --muted-dark: #52625f;
+      --line: rgba(255, 255, 255, 0.18);
+      --line-dark: rgba(16, 24, 28, 0.13);
+      --red: #e9474e;
+      --red-dark: #8f242b;
+      --green: #1fca83;
+      --green-dark: #0f7b54;
+      --white: #f7f7ee;
+      --gold: #e5bd61;
+      --shadow: 0 26px 80px rgba(0, 0, 0, 0.38);
+      --radius: 8px;
+      --focus: 0 0 0 4px rgba(31, 202, 131, 0.26);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 6%, rgba(31, 202, 131, 0.26), transparent 28rem),
+        radial-gradient(circle at 88% 8%, rgba(233, 71, 78, 0.22), transparent 31rem),
+        linear-gradient(135deg, #142025 0%, #213239 52%, #14281f 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: var(--page-bg-image);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.34;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        linear-gradient(135deg, rgba(12, 18, 21, 0.84), rgba(20, 34, 30, 0.72)),
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: auto, 44px 44px, 44px 44px;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 32px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      align-items: center;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 460px);
+      gap: 34px;
+      min-height: 500px;
+      padding: clamp(24px, 4vw, 46px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(246, 250, 248, 0.16), rgba(246, 250, 248, 0.08)),
+        rgba(15, 24, 28, 0.72);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -130px;
+      bottom: -150px;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      opacity: 0.24;
+      background:
+        repeating-conic-gradient(from -8deg, rgba(233, 71, 78, 0.95) 0 9deg, rgba(31, 202, 131, 0.95) 9deg 18deg),
+        radial-gradient(circle, transparent 0 20%, #111 20% 23%, transparent 23% 100%);
+    }
+
+    .hero-copy,
+    .checkout-panel,
+    .results,
+    .overview {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      margin-bottom: 22px;
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #10181c 0 13%, var(--green) 13% 24%, #10181c 24% 34%, var(--red) 34% 48%, var(--white) 48% 62%, #10181c 62% 100%);
+      box-shadow: 0 0 0 1px var(--line), 0 0 30px rgba(31, 202, 131, 0.28);
+    }
+
+    h1 {
+      max-width: 700px;
+      font-size: clamp(2.55rem, 7vw, 6rem);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .accent {
+      color: var(--green);
+    }
+
+    .hero-text {
+      max-width: 650px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: clamp(1.04rem, 2vw, 1.24rem);
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 780;
+    }
+
+    .stat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(31, 202, 131, 0.7);
+    }
+
+    .stat-dot.red {
+      background: var(--red);
+      box-shadow: 0 0 18px rgba(233, 71, 78, 0.7);
+    }
+
+    .checkout-panel {
+      align-self: stretch;
+      display: grid;
+      align-content: center;
+      min-height: 420px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(245, 250, 248, 0.13);
+      backdrop-filter: blur(18px);
+    }
+
+    .board {
+      position: relative;
+      width: min(320px, 86vw);
+      aspect-ratio: 1;
+      margin: 0 auto 26px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, var(--red) 0 4.4%, #08100c 4.5% 8.8%, var(--green) 8.9% 13.4%, #0f1517 13.5% 37.5%, transparent 37.6%),
+        repeating-conic-gradient(from -9deg, #f7f4e8 0 9deg, #151d20 9deg 18deg);
+      box-shadow:
+        inset 0 0 0 10px #070b0d,
+        inset 0 0 0 18px var(--red-dark),
+        inset 0 0 0 28px #11191c,
+        inset 0 0 0 46px var(--green-dark),
+        inset 0 0 0 58px #0d1315,
+        0 22px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .board::before,
+    .board::after {
+      content: "";
+      position: absolute;
+      inset: 50%;
+      transform-origin: left center;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), #f5f2e9 58%, transparent 58%);
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    .board::before {
+      width: 135px;
+      height: 5px;
+      transform: translate(-5px, -3px) rotate(-28deg);
+    }
+
+    .board::after {
+      width: 118px;
+      height: 5px;
+      transform: translate(-8px, -3px) rotate(18deg);
+    }
+
+    .dart-flight {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+      background: linear-gradient(135deg, var(--red), var(--green));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    .dart-flight.one {
+      top: 39%;
+      left: 71%;
+      transform: rotate(-28deg);
+    }
+
+    .dart-flight.two {
+      top: 56%;
+      left: 69%;
+      transform: rotate(18deg);
+    }
+
+    .input-wrap {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      color: var(--white);
+      font-weight: 850;
+      font-size: 0.95rem;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    input {
+      width: 100%;
+      min-height: 56px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+      font-size: 1.2rem;
+      font-weight: 850;
+    }
+
+    input::placeholder {
+      color: rgba(245, 248, 247, 0.52);
+    }
+
+    input:focus {
+      border-color: var(--green);
+      box-shadow: var(--focus);
+    }
+
+    .btn,
+    .overview-btn,
+    .hide-btn {
+      min-height: 56px;
+      border-radius: var(--radius);
+      font-weight: 900;
+      transition: transform 160ms ease, filter 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .btn {
+      padding: 0 18px;
+      color: #07110d;
+      background: linear-gradient(135deg, var(--green), #a8f4d1);
+      box-shadow: 0 16px 36px rgba(31, 202, 131, 0.25);
+      white-space: nowrap;
+    }
+
+    .btn:hover,
+    .overview-btn:hover,
+    .hide-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible,
+    .overview-btn:focus-visible,
+    .hide-btn:focus-visible,
+    summary:focus-visible {
+      outline: none;
+      box-shadow: var(--focus);
+    }
+
+    .error {
+      display: none;
+      min-height: 42px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid rgba(233, 71, 78, 0.44);
+      border-radius: var(--radius);
+      color: #ffe3e4;
+      background: rgba(233, 71, 78, 0.17);
+      font-weight: 730;
+    }
+
+    .error.is-visible {
+      display: flex;
+    }
+
+    .overview-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(245, 250, 248, 0.14);
+      backdrop-filter: blur(16px);
+    }
+
+    .overview-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
+    }
+
+    .overview-btn::before,
+    .hide-btn::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(31, 202, 131, 0.62);
+    }
+
+    .overview-btn.master::before {
+      background: var(--red);
+      box-shadow: 0 0 18px rgba(233, 71, 78, 0.62);
+    }
+
+    .overview-btn.is-active {
+      color: #07110d;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--green), #e7fff3);
+    }
+
+    .overview-btn.master.is-active {
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--red), #ffb7bb);
+    }
+
+    .hide-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 160px;
+      padding: 12px 16px;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hide-btn::before {
+      width: 10px;
+      height: 10px;
+      background: var(--white);
+      box-shadow: none;
+    }
+
+    .overview {
+      display: none;
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(245, 250, 248, 0.12);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.22);
+    }
+
+    .overview.is-visible {
+      display: block;
+    }
+
+    .overview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(31, 202, 131, 0.18), rgba(255, 255, 255, 0.07));
+    }
+
+    .overview-head.master {
+      background: linear-gradient(90deg, rgba(233, 71, 78, 0.2), rgba(255, 255, 255, 0.07));
+    }
+
+    .overview-title {
+      display: grid;
+      gap: 4px;
+    }
+
+    .overview-title h2 {
+      font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+    }
+
+    .overview-title p {
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .overview-meta {
+      flex: 0 0 auto;
+      min-width: 92px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.11);
+      text-align: center;
+      font-weight: 850;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .score-card {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      background: rgba(248, 251, 250, 0.88);
+      color: var(--ink-dark);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+    }
+
+    .score-card:nth-child(even) {
+      background: rgba(239, 247, 244, 0.9);
+    }
+
+    .score-card[open] {
+      border-color: rgba(31, 202, 131, 0.46);
+    }
+
+    .score-card.master-card[open] {
+      border-color: rgba(233, 71, 78, 0.46);
+    }
+
+    summary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 66px;
+      padding: 12px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .score-number {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 42px;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      font-size: 1.32rem;
+      font-weight: 950;
+    }
+
+    .master-card .score-number {
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+    }
+
+    .score-summary {
+      min-width: 0;
+      color: var(--muted-dark);
+      font-size: 0.9rem;
+      font-weight: 780;
+    }
+
+    .score-summary strong {
+      display: block;
+      color: var(--ink-dark);
+      font-size: 0.98rem;
+    }
+
+    .chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--ink-dark);
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.7);
+      font-weight: 900;
+    }
+
+    .chevron::before {
+      content: "+";
+    }
+
+    .score-card[open] .chevron::before {
+      content: "-";
+    }
+
+    .score-routes {
+      display: grid;
+      gap: 7px;
+      padding: 0 12px 12px;
+    }
+
+    .overview-group-label {
+      margin-top: 5px;
+      color: var(--muted-dark);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mini-route {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px;
+      border: 1px solid rgba(16, 24, 28, 0.08);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.66);
+    }
+
+    .mini-route:nth-of-type(even) {
+      background: rgba(228, 239, 235, 0.82);
+    }
+
+    .not-checkable {
+      padding: 0 12px 14px;
+      color: var(--muted-dark);
+      font-weight: 780;
+      line-height: 1.45;
+    }
+
+    .results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .result-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(245, 250, 248, 0.14);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(18px);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(31, 202, 131, 0.2), transparent 54%),
+        rgba(255, 255, 255, 0.06);
+    }
+
+    .result-card.master .card-head {
+      background:
+        linear-gradient(90deg, rgba(233, 71, 78, 0.22), transparent 54%),
+        rgba(255, 255, 255, 0.06);
+    }
+
+    .card-title {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #0c1215 0 19%, var(--green) 20% 35%, #0c1215 36% 48%, var(--white) 49% 62%, var(--red) 63% 100%);
+      box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .master .card-icon {
+      background:
+        radial-gradient(circle, #0c1215 0 19%, var(--red) 20% 35%, #0c1215 36% 48%, var(--white) 49% 62%, var(--green) 63% 100%);
+    }
+
+    h2 {
+      font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+      letter-spacing: 0;
+    }
+
+    .rule {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .count {
+      min-width: 74px;
+      text-align: center;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+      font-weight: 850;
+    }
+
+    .route-list {
+      max-height: 560px;
+      overflow: auto;
+      padding: 10px;
+      scrollbar-color: rgba(255, 255, 255, 0.32) transparent;
+    }
+
+    .group-label {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      margin: 6px 0 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: rgba(19, 31, 35, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 54px;
+      margin-bottom: 8px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .route:nth-child(even) {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .route-main {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .dart-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      min-height: 32px;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.09);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .dart-chip.single {
+      color: #10181c;
+      background: var(--white);
+      border-color: rgba(16, 24, 28, 0.12);
+    }
+
+    .dart-chip.double {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      border-color: rgba(168, 244, 209, 0.34);
+    }
+
+    .dart-chip.triple {
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      border-color: rgba(255, 214, 216, 0.28);
+    }
+
+    .dart-chip.bull,
+    .dart-chip.bullseye {
+      color: #07110d;
+      background: linear-gradient(135deg, var(--gold), #fff0b7);
+      border-color: rgba(255, 240, 183, 0.32);
+    }
+
+    .plus {
+      color: rgba(245, 248, 247, 0.58);
+      font-weight: 900;
+    }
+
+    .score-routes .plus {
+      color: rgba(16, 24, 28, 0.44);
+    }
+
+    .route-score {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 780;
+    }
+
+    .empty {
+      display: grid;
+      min-height: 180px;
+      place-items: center;
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .empty strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--white);
+      font-size: 1rem;
+    }
+
+    .footer-note {
+      margin: 18px 0 0;
+      color: rgba(245, 248, 247, 0.78);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .results {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .checkout-panel {
+        min-height: auto;
+      }
+
+      .board {
+        width: min(280px, 76vw);
+      }
+
+      .overview-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .hide-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(100% - 20px, 1180px);
+        padding-top: 10px;
+      }
+
+      .hero {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 14vw, 3.9rem);
+      }
+
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .overview-head,
+      .card-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .overview-meta,
+      .count {
+        min-width: 0;
+      }
+
+      .overview-grid {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+
+      summary {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 9px;
+        padding: 10px;
+      }
+
+      .score-number {
+        width: 50px;
+        height: 40px;
+      }
+
+      .route {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .route-score {
+        padding-left: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div class="eyebrow">Steeldart Checkout Finder</div>
+        <h1 id="page-title">Darts <span class="accent">Checkout</span>-Wege</h1>
+        <p class="hero-text">Gib deinen Restwert ein und sieh sofort alle Checkout-Wege für Doppel Out und Master Out.</p>
+        <div class="hero-stats" aria-label="Berechnungsregeln">
+          <span class="stat-pill"><span class="stat-dot"></span>Double Out bis 170</span>
+          <span class="stat-pill"><span class="stat-dot red"></span>Master Out bis 180</span>
+          <span class="stat-pill"><span class="stat-dot"></span>maximal 3 Darts</span>
+        </div>
+      </div>
+
+      <section class="checkout-panel" aria-label="Checkout Eingabe">
+        <div class="board" aria-hidden="true">
+          <span class="dart-flight one"></span>
+          <span class="dart-flight two"></span>
+        </div>
+
+        <form class="input-wrap" id="checkoutForm" novalidate>
+          <label for="scoreInput">Restwert</label>
+          <div class="input-row">
+            <input id="scoreInput" name="score" type="number" inputmode="numeric" min="2" max="180" step="1" value="110" placeholder="z. B. 110" aria-describedby="formError">
+            <button class="btn" type="submit">Checkout anzeigen</button>
+          </div>
+          <div class="error" id="formError" role="alert"></div>
+        </form>
+      </section>
+    </section>
+
+    <section class="overview-actions" aria-label="Gesamtübersichten">
+      <button class="overview-btn double" id="showDoubleOverview" type="button">Alle Double-Out-Checkouts anzeigen</button>
+      <button class="overview-btn master" id="showMasterOverview" type="button">Alle Master-Out-Checkouts anzeigen</button>
+      <button class="hide-btn" id="hideOverview" type="button">Übersicht ausblenden</button>
+    </section>
+
+    <section class="overview" id="overview" aria-live="polite"></section>
+
+    <section class="results" aria-live="polite">
+      <article class="result-card double">
+        <header class="card-head">
+          <div class="card-title">
+            <span class="card-icon" aria-hidden="true"></span>
+            <div>
+              <h2>Doppel Out</h2>
+              <p class="rule">Letzter Dart: Doppel oder Bullseye.</p>
+            </div>
+          </div>
+          <div class="count" id="doubleCount">0 Wege</div>
+        </header>
+        <div class="route-list" id="doubleRoutes"></div>
+      </article>
+
+      <article class="result-card master">
+        <header class="card-head">
+          <div class="card-title">
+            <span class="card-icon" aria-hidden="true"></span>
+            <div>
+              <h2>Master Out</h2>
+              <p class="rule">Letzter Dart: Doppel, Triple, Bull oder Bullseye.</p>
+            </div>
+          </div>
+          <div class="count" id="masterCount">0 Wege</div>
+        </header>
+        <div class="route-list" id="masterRoutes"></div>
+      </article>
+    </section>
+
+    <p class="footer-note">Berechnet aus Single 1 bis 20, Double 1 bis 20, Triple 1 bis 20, Bull 25 und Bullseye 50.</p>
+    <p class="footer-note">Erstellt von Codex und DINA. ;-)</p>
+  </main>
+
+  <script>
+    // Alle Checkout-Wege werden dynamisch aus echten Dart-Feldern berechnet.
+    const allFields = buildDartFields();
+    const doubleFinishFields = allFields.filter((field) => field.type === "double" || field.type === "bullseye");
+    const masterFinishFields = allFields.filter((field) => field.type === "double" || field.type === "triple" || field.type === "bull" || field.type === "bullseye");
+    const overviewCache = {
+      double: null,
+      master: null
+    };
+
+    const form = document.querySelector("#checkoutForm");
+    const input = document.querySelector("#scoreInput");
+    const error = document.querySelector("#formError");
+    const doubleRoutes = document.querySelector("#doubleRoutes");
+    const masterRoutes = document.querySelector("#masterRoutes");
+    const doubleCount = document.querySelector("#doubleCount");
+    const masterCount = document.querySelector("#masterCount");
+    const overview = document.querySelector("#overview");
+    const showDoubleOverview = document.querySelector("#showDoubleOverview");
+    const showMasterOverview = document.querySelector("#showMasterOverview");
+    const hideOverview = document.querySelector("#hideOverview");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      updateResults();
+    });
+
+    input.addEventListener("input", () => {
+      if (input.value.trim().length > 0) {
+        updateResults();
+      }
+    });
+
+    showDoubleOverview.addEventListener("click", () => renderOverview("double"));
+    showMasterOverview.addEventListener("click", () => renderOverview("master"));
+    hideOverview.addEventListener("click", hideOverviewSection);
+
+    updateResults();
+
+    function buildDartFields() {
+      const fields = [];
+
+      for (let number = 1; number <= 20; number += 1) {
+        fields.push({
+          id: `S${number}`,
+          label: `${number}`,
+          score: number,
+          type: "single",
+          number
+        });
+      }
+
+      for (let number = 1; number <= 20; number += 1) {
+        fields.push({
+          id: `D${number}`,
+          label: `D${number}`,
+          score: number * 2,
+          type: "double",
+          number
+        });
+      }
+
+      for (let number = 1; number <= 20; number += 1) {
+        fields.push({
+          id: `T${number}`,
+          label: `T${number}`,
+          score: number * 3,
+          type: "triple",
+          number
+        });
+      }
+
+      fields.push({ id: "B25", label: "Bull", score: 25, type: "bull", number: 25 });
+      fields.push({ id: "B50", label: "Bullseye", score: 50, type: "bullseye", number: 50 });
+
+      return fields;
+    }
+
+    function updateResults() {
+      const score = Number(input.value);
+
+      if (!Number.isInteger(score) || score < 2 || score > 180) {
+        showError("Bitte gib einen ganzen Restwert zwischen 2 und 180 ein.");
+        renderRoutes(doubleRoutes, [], "Doppel Out");
+        renderRoutes(masterRoutes, [], "Master Out");
+        updateCount(doubleCount, 0);
+        updateCount(masterCount, 0);
+        return;
+      }
+
+      hideError();
+
+      const doubleOut = score <= 170 ? getCheckoutRoutes(score, "double") : [];
+      const masterOut = getCheckoutRoutes(score, "master");
+
+      renderRoutes(doubleRoutes, doubleOut, "Doppel Out");
+      renderRoutes(masterRoutes, masterOut, "Master Out");
+      updateCount(doubleCount, doubleOut.length);
+      updateCount(masterCount, masterOut.length);
+    }
+
+    function renderOverview(mode) {
+      const isDouble = mode === "double";
+      const title = isDouble ? "Alle Double-Out-Checkouts" : "Alle Master-Out-Checkouts";
+      const rangeText = isDouble ? "Restwerte 170 bis 2" : "Restwerte 180 bis 2";
+      const maxScore = isDouble ? 170 : 180;
+      const data = getOverviewData(mode, maxScore);
+
+      overview.innerHTML = "";
+      overview.classList.add("is-visible");
+      showDoubleOverview.classList.toggle("is-active", isDouble);
+      showMasterOverview.classList.toggle("is-active", !isDouble);
+
+      const head = document.createElement("header");
+      head.className = `overview-head ${isDouble ? "double" : "master"}`;
+      head.innerHTML = `
+        <div class="overview-title">
+          <h2>${title}</h2>
+          <p>${rangeText}, sortiert von hoch nach niedrig.</p>
+        </div>
+        <div class="overview-meta">${data.checkableCount} checkbar</div>
+      `;
+
+      const grid = document.createElement("div");
+      grid.className = "overview-grid";
+
+      for (const item of data.items) {
+        grid.appendChild(createScoreCard(item, mode));
+      }
+
+      overview.appendChild(head);
+      overview.appendChild(grid);
+      overview.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function getOverviewData(mode, maxScore) {
+      if (overviewCache[mode]) {
+        return overviewCache[mode];
+      }
+
+      const items = [];
+      let checkableCount = 0;
+
+      for (let score = maxScore; score >= 2; score -= 1) {
+        const routes = getCheckoutRoutes(score, mode);
+
+        if (routes.length > 0) {
+          checkableCount += 1;
+        }
+
+        items.push({ score, routes });
+      }
+
+      overviewCache[mode] = { items, checkableCount };
+      return overviewCache[mode];
+    }
+
+    function createScoreCard(item, mode) {
+      const card = document.createElement("details");
+      card.className = `score-card ${mode === "master" ? "master-card" : "double-card"}`;
+
+      const summary = document.createElement("summary");
+      const countText = item.routes.length === 1 ? "1 Weg" : `${item.routes.length} Wege`;
+      summary.innerHTML = `
+        <span class="score-number">${item.score}</span>
+        <span class="score-summary">
+          <strong>${item.routes.length > 0 ? countText : "nicht checkbar"}</strong>
+          ${item.routes.length > 0 ? "Zum Anzeigen aufklappen" : "Mit 3 Darts nicht möglich"}
+        </span>
+        <span class="chevron" aria-hidden="true"></span>
+      `;
+      card.appendChild(summary);
+
+      if (item.routes.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "not-checkable";
+        empty.textContent = "Dieser Wert ist mit 3 Darts nicht checkbar.";
+        card.appendChild(empty);
+        return card;
+      }
+
+      const routeWrap = document.createElement("div");
+      routeWrap.className = "score-routes";
+      appendGroupedRoutes(routeWrap, item.routes, "overview");
+      card.appendChild(routeWrap);
+
+      return card;
+    }
+
+    function hideOverviewSection() {
+      overview.classList.remove("is-visible");
+      overview.innerHTML = "";
+      showDoubleOverview.classList.remove("is-active");
+      showMasterOverview.classList.remove("is-active");
+    }
+
+    function getCheckoutRoutes(target, mode) {
+      const finishFields = mode === "double" ? doubleFinishFields : masterFinishFields;
+      const routes = [];
+
+      // Ein Dart: Der Restwert muss direkt ein erlaubtes Finish-Feld sein.
+      for (const finish of finishFields) {
+        if (finish.score === target) {
+          routes.push([finish]);
+        }
+      }
+
+      // Zwei Darts: ein beliebiges Feld plus ein erlaubtes Finish-Feld.
+      for (const first of allFields) {
+        for (const finish of finishFields) {
+          if (first.score + finish.score === target) {
+            routes.push([first, finish]);
+          }
+        }
+      }
+
+      // Drei Darts: Die ersten beiden Darts werden als Setup ohne doppelte Reihenfolge zusammengefasst.
+      for (let firstIndex = 0; firstIndex < allFields.length; firstIndex += 1) {
+        for (let secondIndex = firstIndex; secondIndex < allFields.length; secondIndex += 1) {
+          const first = allFields[firstIndex];
+          const second = allFields[secondIndex];
+
+          for (const finish of finishFields) {
+            if (first.score + second.score + finish.score === target) {
+              const setup = sortSetupDarts([first, second]);
+              routes.push([...setup, finish]);
+            }
+          }
+        }
+      }
+
+      return routes
+        .sort((a, b) => compareRoutes(a, b, mode))
+        .map((route, index) => ({
+          id: `${mode}-${target}-${index}`,
+          darts: route,
+          dartCount: route.length,
+          total: route.reduce((sum, dart) => sum + dart.score, 0)
+        }));
+    }
+
+    function sortSetupDarts(darts) {
+      return [...darts].sort((a, b) => setupPriority(b) - setupPriority(a) || a.label.localeCompare(b.label, "de", { numeric: true }));
+    }
+
+    function compareRoutes(a, b, mode) {
+      if (a.length !== b.length) {
+        return a.length - b.length;
+      }
+
+      const qualityDiff = routeQuality(b, mode) - routeQuality(a, mode);
+      if (qualityDiff !== 0) {
+        return qualityDiff;
+      }
+
+      return routeLabel(a).localeCompare(routeLabel(b), "de", { numeric: true });
+    }
+
+    function routeQuality(route, mode) {
+      const finish = route[route.length - 1];
+      const setup = route.slice(0, -1);
+      const setupScore = setup.reduce((sum, dart, index) => sum + setupPriority(dart) * (setup.length - index), 0);
+
+      return finishPriority(finish, mode) * 5 + setupScore;
+    }
+
+    function setupPriority(dart) {
+      const highTripleBonus = {
+        20: 180,
+        19: 140,
+        18: 105,
+        17: 72,
+        16: 48,
+        15: 28
+      };
+      const usefulSingleBonus = {
+        20: 90,
+        19: 74,
+        18: 62,
+        17: 52,
+        16: 48,
+        15: 34,
+        12: 32,
+        10: 110
+      };
+
+      if (dart.type === "triple") return 520 + dart.score + (highTripleBonus[dart.number] || 0);
+      if (dart.type === "bullseye") return 650;
+      if (dart.type === "double") return 430 + dart.score;
+      if (dart.type === "bull") return 410;
+      return 470 + dart.score + (usefulSingleBonus[dart.number] || 0);
+    }
+
+    function finishPriority(dart, mode) {
+      const popularDoubles = {
+        D20: 1200,
+        D16: 1130,
+        D10: 1090,
+        D18: 1050,
+        D12: 1030,
+        D8: 1015,
+        D4: 990,
+        D2: 970,
+        D1: 950
+      };
+
+      if (popularDoubles[dart.id]) return popularDoubles[dart.id];
+      if (dart.type === "bullseye") return mode === "double" ? 1070 : 1040;
+      if (dart.type === "triple") return 760 + dart.score;
+      if (dart.type === "double") return 720 + dart.score;
+      if (dart.type === "bull") return 690;
+      return 100 + dart.score;
+    }
+
+    function routeLabel(route) {
+      return route.map((dart) => dart.label).join(" + ");
+    }
+
+    function renderRoutes(container, routes, modeName) {
+      container.innerHTML = "";
+
+      if (routes.length === 0) {
+        container.appendChild(createEmptyState(modeName));
+        return;
+      }
+
+      appendGroupedRoutes(container, routes, "search");
+    }
+
+    function appendGroupedRoutes(container, routes, displayMode) {
+      const groups = groupByDartCount(routes);
+
+      for (const [dartCount, groupRoutes] of groups) {
+        const label = document.createElement("div");
+        label.className = displayMode === "overview" ? "overview-group-label" : "group-label";
+        label.textContent = `${dartCount} ${dartCount === 1 ? "Dart" : "Darts"}`;
+        container.appendChild(label);
+
+        for (const route of groupRoutes) {
+          container.appendChild(displayMode === "overview" ? createCompactRouteElement(route) : createRouteElement(route));
+        }
+      }
+    }
+
+    function groupByDartCount(routes) {
+      const groups = new Map();
+
+      for (const route of routes) {
+        if (!groups.has(route.dartCount)) {
+          groups.set(route.dartCount, []);
+        }
+
+        groups.get(route.dartCount).push(route);
+      }
+
+      return groups;
+    }
+
+    function createRouteElement(route) {
+      const row = document.createElement("div");
+      row.className = "route";
+
+      const main = createRouteMain(route);
+      const score = document.createElement("span");
+      score.className = "route-score";
+      score.textContent = `${route.total} Punkte`;
+
+      row.appendChild(main);
+      row.appendChild(score);
+
+      return row;
+    }
+
+    function createCompactRouteElement(route) {
+      const row = document.createElement("div");
+      row.className = "mini-route";
+      row.appendChild(createRouteMain(route));
+      return row;
+    }
+
+    function createRouteMain(route) {
+      const main = document.createElement("div");
+      main.className = "route-main";
+      main.setAttribute("aria-label", routeLabel(route.darts));
+
+      route.darts.forEach((dart, index) => {
+        if (index > 0) {
+          const plus = document.createElement("span");
+          plus.className = "plus";
+          plus.textContent = "+";
+          main.appendChild(plus);
+        }
+
+        const chip = document.createElement("span");
+        chip.className = `dart-chip ${dart.type}`;
+        chip.textContent = dart.label;
+        chip.title = `${dart.label}: ${dart.score} Punkte`;
+        main.appendChild(chip);
+      });
+
+      return main;
+    }
+
+    function createEmptyState(modeName) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.innerHTML = `<p><strong>Kein ${modeName}-Checkout gefunden.</strong>Dieser Wert ist mit 3 Darts nicht checkbar.</p>`;
+      return empty;
+    }
+
+    function updateCount(element, count) {
+      element.textContent = `${count} ${count === 1 ? "Weg" : "Wege"}`;
+    }
+
+    function showError(message) {
+      error.textContent = message;
+      error.classList.add("is-visible");
+    }
+
+    function hideError() {
+      error.textContent = "";
+      error.classList.remove("is-visible");
+    }
+  </script>
+</body>
+</html>
